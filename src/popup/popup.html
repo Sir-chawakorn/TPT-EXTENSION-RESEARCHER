@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPT Researcher</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ─── Header ───────────────────────────────────── -->
+  <header class="header">
+    <div class="header-top">
+      <span class="logo">🔍</span>
+      <h1>TPT Researcher</h1>
+    </div>
+    <p class="subtitle">TeachersPayTeachers Research Tool</p>
+  </header>
+
+  <!-- ─── Tabs ─────────────────────────────────────── -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="saved">Saved</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- ─── Dashboard Tab ───────────────────────────── -->
+  <section class="tab-content active" id="tab-dashboard">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-saved">0</span>
+        <span class="stat-label">Products Saved</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-sellers">0</span>
+        <span class="stat-label">Sellers Tracked</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-open-panel">🔍 Open Research Panel</button>
+      <button class="btn" id="btn-scrape-page">📥 Scrape Current Page</button>
+      <button class="btn" id="btn-export-csv">📤 Export CSV</button>
+      <button class="btn" id="btn-export-json">📤 Export JSON</button>
+    </div>
+  </section>
+
+  <!-- ─── Saved Tab ────────────────────────────────── -->
+  <section class="tab-content" id="tab-saved">
+    <div class="saved-list" id="saved-list">
+      <p class="empty-state">No products saved yet.</p>
+    </div>
+  </section>
+
+  <!-- ─── Settings Tab ─────────────────────────────── -->
+  <section class="tab-content" id="tab-settings">
+    <div class="setting-row">
+      <label>Auto-scrape on page load</label>
+      <input type="checkbox" id="setting-auto-scrape" />
+    </div>
+    <div class="setting-row">
+      <label>Track pricing changes</label>
+      <input type="checkbox" id="setting-track-pricing" checked />
+    </div>
+    <div class="setting-row">
+      <label>Track ratings</label>
+      <input type="checkbox" id="setting-track-ratings" checked />
+    </div>
+    <div class="setting-row">
+      <label>Export format</label>
+      <select id="setting-export-format">
+        <option value="csv">CSV</option>
+        <option value="json">JSON</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="btn-save-settings" style="margin-top:12px;">
+      💾 Save Settings
+    </button>
+  </section>
+
+  <footer class="footer">v1.0.0 · TPT Researcher</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

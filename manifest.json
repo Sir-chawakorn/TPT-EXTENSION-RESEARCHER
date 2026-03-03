@@ -1,0 +1,60 @@
+{
+    "manifest_version": 3,
+    "name": "TPT Researcher",
+    "version": "1.0.0",
+    "description": "Research tool for TeachersPayTeachers — extract product data, analyze trends, and track competitors.",
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "tabs"
+    ],
+    "host_permissions": [
+        "https://www.teacherspayteachers.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.teacherspayteachers.com/*"
+            ],
+            "js": [
+                "src/panel-restore.js"
+            ],
+            "run_at": "document_start"
+        },
+        {
+            "matches": [
+                "https://www.teacherspayteachers.com/*"
+            ],
+            "js": [
+                "src/content.js"
+            ],
+            "css": [
+                "src/content.css"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "action": {
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png"
+        }
+    },
+    "commands": {
+        "toggle-panel": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+T"
+            },
+            "description": "Toggle TPT Researcher panel"
+        }
+    }
+}
